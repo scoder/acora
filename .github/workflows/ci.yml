@@ -148,9 +148,9 @@ jobs:
         files: dist/*.whl
 
     - name: Archive Wheels
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
-        name: wheels-${{ matrix.image }}
+        name: wheels-${{ matrix.image }}-${{ strategy.job-index }}
         path: dist/*.whl
         if-no-files-found: ignore
 
