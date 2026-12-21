@@ -119,6 +119,14 @@ jobs:
             pyversion: "cp312*"
           - image: manylinux_2_28_aarch64
             pyversion: "cp313*"
+          - image: manylinux_2_39_riscv64
+            pyversion: "cp310*"
+          - image: manylinux_2_39_riscv64
+            pyversion: "cp311*"
+          - image: manylinux_2_39_riscv64
+            pyversion: "cp312*"
+          - image: manylinux_2_39_riscv64
+            pyversion: "cp313*"
 
     runs-on: ubuntu-latest
 

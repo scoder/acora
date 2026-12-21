@@ -12,6 +12,7 @@ MANYLINUX_IMAGES= \
     manylinux_2_24_aarch64 \
     manylinux_2_28_x86_64 \
     manylinux_2_28_aarch64 \
+    manylinux_2_39_riscv64 \
     musllinux_1_1_x86_64
 
 all:    local
@@ -33,7 +34,7 @@ dist/$(PROJECT)-$(VERSION).tar.gz:
 	${PYTHON} setup.py sdist
 
 qemu-user-static:
-	docker run --rm --privileged hypriot/qemu-register
+	docker run --rm --privileged tonistiigi/binfmt --install all
 
 wheel:
 	$(PYTHON) setup.py bdist_wheel
@@ -45,7 +46,7 @@ wheel_%: dist/$(PROJECT)-$(VERSION).tar.gz
 	@echo "Building wheels for $(PROJECT) $(VERSION)"
 	time docker run --rm -t \
 		-v $(shell pwd):/io \
-		-e CFLAGS="-O3 -g0 -mtune=generic -pipe -fPIC" \
+		-e CFLAGS="-O3 -g0 $(if $(findstring riscv64,$@),,-mtune=generic )-pipe -fPIC" \
 		-e LDFLAGS="$(LDFLAGS) -fPIC" \
 		-e WHEELHOUSE=wheelhouse$(subst wheel_manylinux,,$@) \
 		quay.io/pypa/$(subst wheel_,,$@) \
